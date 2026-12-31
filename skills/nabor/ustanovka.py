@@ -70,6 +70,8 @@ def main():
         if not ok:
             shag('Скачиваю программу, которая рисует кадры', PY, '-m', 'playwright', 'install', '--only-shell', 'chromium')
             ok, t = proba(P_OSNOVA)
+        if not ok and 'shared libraries' in t:   # чистый Linux: браузеру нужны системные библиотеки
+            raise Beda(f'проверка не прошла: Linux не хватает системных библиотек. Выполни команду и повтори установку:\nsudo {PY} -m playwright install-deps chromium-headless-shell')
         if not ok:
             raise Beda('проверка не прошла\n' + t)
     okr, _ = proba(P_RECH)
