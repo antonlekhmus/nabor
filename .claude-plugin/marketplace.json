@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "nabor",
+  "description": "Навык «Набор» для Claude Code",
+  "owner": {"name": "Anton Lekhmus"},
+  "plugins": [
+    {
+      "name": "nabor",
+      "description": "Рилс из одной строки и монтаж говорящей головы.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

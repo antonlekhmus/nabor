@@ -1,0 +1,45 @@
+@font-face{font-family:Onest;src:url(shrifty/onest-l.woff2);font-weight:400 900}
+@font-face{font-family:Onest;src:url(shrifty/onest-c.woff2);font-weight:400 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Unbounded;src:url(shrifty/unbounded-l.woff2);font-weight:400 900}
+@font-face{font-family:Unbounded;src:url(shrifty/unbounded-c.woff2);font-weight:400 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Rubik;src:url(shrifty/rubik-l.woff2);font-weight:400 900}
+@font-face{font-family:Rubik;src:url(shrifty/rubik-c.woff2);font-weight:400 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Playfair;src:url(shrifty/playfair-l.woff2);font-style:italic;font-weight:700}
+@font-face{font-family:Playfair;src:url(shrifty/playfair-c.woff2);font-style:italic;font-weight:700;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#kadr{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:var(--shrift);font-weight:var(--ves);color:var(--chernila)}
+#kadr>*{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#video{display:none;object-fit:cover}
+#scena{transform-origin:495px 940px}
+.t{position:absolute;white-space:nowrap;transform-origin:50% 50%}
+/* карточка с текстом */
+.karta{padding:18px 32px;font-size:58px;line-height:1.12;color:var(--chern2)}
+.karta::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bumaga);border-radius:var(--ugol)}
+.karta.mn{white-space:normal;text-align:left}
+.pechat .karta::before{border:6px solid #10100D}
+.pechat .karta::after{content:"";position:absolute;z-index:-2;inset:16px -24px -24px 16px;border-radius:18px;background:radial-gradient(circle,var(--tochki) 2.6px,transparent 3.1px) 0 0/9px 9px}
+.obyom .karta{color:#fff;font-size:42px}
+.obyom .karta::before{border:2px solid rgba(255,255,255,.22);background:linear-gradient(160deg,rgba(58,60,76,.96),rgba(26,27,36,.96));box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 50px -10px var(--glavnyy)}
+.igrushki .karta::before{box-shadow:0 12px 0 rgba(0,0,0,.16),0 26px 40px rgba(60,30,10,.22)}
+.kadr .karta.yark,.karta.karta.yark{color:var(--naglavnom)}
+.karta.karta.yark::before{background:var(--glavnyy)}
+.chislo{font-size:210px;line-height:1;font-weight:900;letter-spacing:-.03em}
+.obyom .chislo{font-size:158px}
+.ed{font-size:62px}
+.zacherk{position:absolute;height:12px;border-radius:6px;background:var(--glavnyy);transform-origin:0 50%}
+.gal{display:inline-flex;width:62px;height:62px;border-radius:50%;background:var(--glavnyy);color:var(--naglavnom);align-items:center;justify-content:center;font-size:40px;line-height:1;margin-right:24px;vertical-align:middle;flex:none}
+.punkt{display:flex;align-items:center;white-space:normal;width:820px;min-height:128px}
+.pole{width:800px;height:140px;display:flex;align-items:center}
+.kolco{position:absolute;border:9px solid var(--glavnyy);border-radius:50%}
+.nayarkom .karta.karta.yark{color:var(--chern2)}
+.nayarkom .karta.karta.yark::before{background:var(--bumaga)}
+/* субтитры */
+#subtitry .fr{position:absolute;left:90px;top:262px;width:880px;line-height:1.13;font-size:var(--sub);letter-spacing:-.015em}
+#subtitry .w{display:inline-block;white-space:pre}
+#subtitry .v{color:var(--glavnyy)}
+.pechat #subtitry .v{font-family:Playfair;font-style:italic;font-weight:700}
+.nayarkom #subtitry .v{color:inherit;text-decoration:underline;text-decoration-thickness:6px;text-underline-offset:10px}
+.golova #subtitry .fr{left:60px;top:0;width:880px;text-align:center;font-size:74px;line-height:1.28;color:#fff}
+.golova #subtitry .w{background:#10100D;padding:0 13px;margin:0 -1px}
+.golova #subtitry .v{background:var(--glavnyy);color:var(--naglavnom);font-family:inherit;font-style:normal;font-weight:inherit}

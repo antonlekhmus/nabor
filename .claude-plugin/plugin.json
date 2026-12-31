@@ -1,0 +1,10 @@
+{
+  "name": "nabor",
+  "description": "Рилс из одной строки: сценарий, озвучка, сцены, файл. Монтаж своей съёмки с живыми субтитрами. Четыре вида, свои цвета.",
+  "version": "1.0.0",
+  "author": {"name": "Anton Lekhmus"},
+  "homepage": "https://github.com/antonlekhmus/nabor",
+  "repository": "https://github.com/antonlekhmus/nabor",
+  "license": "MIT",
+  "keywords": ["claude", "claude-skills", "video", "subtitles", "reels"]
+}
