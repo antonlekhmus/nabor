@@ -6,7 +6,7 @@
   nabor.py ocenka R                оценка движения: 8 проверок и список слабых мест
   nabor.py sobrat R                собрать ролик в папку gotovo и проверить файл
 """
-import asyncio, contextlib, difflib, io, json, math, mimetypes, os, re, subprocess, sys, wave
+import asyncio, contextlib, difflib, io, json, math, mimetypes, os, re, subprocess, sys, time, wave
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import unquote, urlparse
@@ -174,12 +174,15 @@ def cmd_golos(R):
             else:
                 w.append([q['text'], q['offset'] / 1e7, (q['offset'] + q['duration']) / 1e7])
         return b.getvalue(), w
-    for n in range(3):
+    for zhdat in (3, 6, 12, 20, 30, 0):                  # сбои у голоса короткие: пережидаем
         try:
             zvuk, w = asyncio.run(skazat())
             break
         except Exception as e:
-            if n == 2:
+            if zhdat:
+                print(f'Голос не ответил, повторяю через {zhdat} с', flush=True)
+                time.sleep(zhdat)
+            else:
                 raise Beda(f'голос не ответил ({type(e).__name__}). Проверь интернет, повтори через пару минут или поставь "golos": "zhenskiy". Другой путь: записать текст самому и дать команду svoy')
     (R / 'golos_syroy.mp3').write_bytes(zvuk)
     zapisat(R, ekran, szhat_pauzy(R, sovmestit(vsluh, w, dlina_zvuka(R / 'golos_syroy.mp3'))), len(w))
