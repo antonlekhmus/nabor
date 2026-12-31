@@ -8,10 +8,11 @@
 import re, shutil, sys, wave
 from pathlib import Path
 from logika import FILL, dolgoe, norm, ostalis, ostavit, podognat, povtory, slova_rolika, tihoe_mesto, zadevaet
-from osnova import Beda, VIDEO, ff, info, load, save, sha, svet, zapusk
+from osnova import DOM, Beda, VIDEO, ff, info, load, save, sha, svet, zapusk
 
 SR, HOP = 16000, 320            # громкость считаем каждые 20 мс
 MODEL = 'small'
+SVOYA = DOM / 'model-small'                       # запасное место модели, см. ustanovka.py
 _m = None
 
 
@@ -89,7 +90,7 @@ def asr(audio, prompt=None, tokenov=None):
     global _m
     if _m is None:
         from faster_whisper import WhisperModel
-        _m = WhisperModel(MODEL, device='cpu', compute_type='int8')
+        _m = WhisperModel(str(SVOYA) if (SVOYA / 'model.bin').exists() else MODEL, device='cpu', compute_type='int8')
     dop = dict(temperature=0.0, max_new_tokens=tokenov) if tokenov else {}
     try:
         seg = list(_m.transcribe(audio, language='ru', word_timestamps=True, beam_size=5,

@@ -19,10 +19,24 @@ ffmpeg()
 with brauzer() as b: b.new_page().close()
 '''
 P_RECH = '''
+import sys; sys.path.insert(0, sys.argv[1])
 import av, faster_whisper
 from faster_whisper.utils import download_model
+from montazh import MODEL, SVOYA
 assert int(av.__version__.split('.')[0]) < 19
-download_model('small', local_files_only=sys.argv[2] == '0')
+if not (SVOYA / 'model.bin').exists():
+    try:
+        download_model(MODEL, local_files_only=sys.argv[2] == '0')
+    except Exception:                            # склад моделей ограничил запросы: берём файлы напрямую
+        if sys.argv[2] == '0': raise
+        import certifi, shutil, ssl, urllib.request
+        SVOYA.mkdir(parents=True, exist_ok=True)
+        for f in ('config.json', 'tokenizer.json', 'vocabulary.txt', 'model.bin'):
+            u = f'https://huggingface.co/Systran/faster-whisper-{MODEL}/resolve/main/{f}'
+            with urllib.request.urlopen(u, timeout=60, context=ssl.create_default_context(cafile=certifi.where())) as r, open(SVOYA / 'kusok', 'wb') as o:
+                shutil.copyfileobj(r, o)
+            if r.length: raise OSError('файл модели речи скачался не до конца, повтори установку')
+            (SVOYA / 'kusok').replace(SVOYA / f)
 '''
 
 
@@ -80,7 +94,7 @@ def main():
         print('Скачиваю модель речи', flush=True)
         okr, t = proba(P_RECH, True)
         if not okr:
-            raise Beda('проверка не прошла\n' + t)
+            raise Beda('ролики из одной строки уже работают, а распознавание речи не поставилось. Повтори эту же команду через несколько минут\n' + t)
     print('Ролик из одной строки:', 'ГОТОВО' if ok else 'НЕ ХВАТАЕТ ПРОГРАММ, поставить: ustanovka.py --postavit')
     print('Монтаж своей съёмки:', 'ГОТОВО' if okr and ok else 'НЕ ХВАТАЕТ ПРОГРАММ, поставить: ustanovka.py --postavit --rech')
 
